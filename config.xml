@@ -1,0 +1,49 @@
+<?xml version='1.0' encoding='utf-8'?>
+<!--
+  TE ESCUCHO — Configuración Apache Cordova (Android)
+  Genera el APK con:
+    npm install -g cordova
+    cordova platform add android
+    cordova plugin add cordova-plugin-camera cordova-plugin-geolocation cordova-plugin-vibration cordova-plugin-speech-recognition
+    cordova build android
+  La carpeta www/ debe contener la exportación web (index.html + css/ + js/),
+  o bien apuntar el origen al servidor HTTPS de TE ESCUCHO.
+-->
+<widget id="com.teescucho.app" version="1.0.0" xmlns="http://www.apache.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+  <name>TE ESCUCHO</name>
+  <description>Tu mundo, sin límites. Asistente inteligente por voz para personas ciegas y con discapacidad visual: conversación, lectura OCR, reconocimiento de objetos y colores, mapa del hogar, orientación interior y exterior.</description>
+  <author email="hola@teescucho.app" href="https://teescucho.app">TE ESCUCHO</author>
+  <content src="index.html" />
+  <access origin="*" />
+  <allow-navigation href="*" />
+
+  <!-- Permisos Android -->
+  <platform name="android">
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
+    <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+    <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <!-- Iconos: sustituir por el logotipo oficial en res/ -->
+    <icon src="res/icon.png" />
+  </platform>
+
+  <preference name="DisallowOverscroll" value="true" />
+  <preference name="android-minSdkVersion" value="24" />
+  <preference name="android-targetSdkVersion" value="34" />
+  <preference name="KeyboardDisplayRequiresUserAction" value="false" />
+
+  <!-- Plugins recomendados (instalar con cordova plugin add):
+       cordova-plugin-camera              Cámara y galería
+       cordova-plugin-geolocation         GPS
+       cordova-plugin-vibration           Vibraciones diferenciadas
+       cordova-plugin-speech-recognition  Voz a texto nativo (Android)
+       cordova-plugin-tts                 Texto a voz nativo (Android)
+       cordova-plugin-dialogs             Confirmaciones accesibles
+       cordova-plugin-share               Compartir mensajes/ubicación
+       cordova-plugin-network-information Estado de conexión
+  -->
+</widget>
